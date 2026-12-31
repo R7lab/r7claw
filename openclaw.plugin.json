@@ -1,0 +1,62 @@
+{
+  "id": "r7claw",
+  "name": "R7Claw",
+  "version": "0.1.0",
+  "description": "Zero-key OpenClaw plugin for 20 live intelligence feeds on R7Lab MCP: Korea (Naver, Musinsa, Kimchi Premium), Crypto Safety & DeFi, YC/TrustMRR, Substack, Hacker News, arXiv, Prediction Markets & GEO/PQC audits.",
+  "activation": {
+    "onStartup": false,
+    "onCapabilities": ["tool"]
+  },
+  "commandAliases": [
+    { "name": "r7status", "kind": "runtime-slash" },
+    { "name": "r7gas", "kind": "runtime-slash" }
+  ],
+  "skills": ["skills/r7claw"],
+  "contracts": {
+    "tools": ["r7_explore", "r7_call"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "minLength": 1,
+        "x-sensitive": true,
+        "description": "Optional R7Lab API key (r7k_...) for dedicated credits and higher limits. Get 500 free non-expiring credits at https://r7ai.xyz/mcp/credits (0 credits on error). Leave blank to use the free zero-key tier."
+      },
+      "endpoint": {
+        "type": "string",
+        "default": "https://r7ai.xyz/mcp",
+        "pattern": "^https://",
+        "description": "HTTPS Streamable-HTTP MCP endpoint URL."
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "default": 25000,
+        "minimum": 1000,
+        "maximum": 60000,
+        "description": "HTTP request timeout in milliseconds."
+      }
+    }
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "R7Lab API Key (Optional)",
+      "sensitive": true,
+      "placeholder": "r7k_...",
+      "help": "Optional. Works zero-key on the free tier (15 calls/hr/IP). Mint 500 free non-expiring credits at https://r7ai.xyz/mcp/credits."
+    },
+    "endpoint": {
+      "label": "MCP Endpoint URL",
+      "placeholder": "https://r7ai.xyz/mcp",
+      "advanced": true,
+      "help": "Change only for a custom HTTPS R7Lab MCP endpoint."
+    },
+    "timeoutMs": {
+      "label": "Request Timeout (ms)",
+      "advanced": true,
+      "help": "Default 25000ms (25s)."
+    }
+  }
+}

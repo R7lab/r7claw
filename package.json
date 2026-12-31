@@ -1,0 +1,52 @@
+{
+  "name": "@r7lab/r7claw",
+  "version": "0.1.0",
+  "description": "Zero-key OpenClaw plugin for 20 live R7Lab MCP intelligence feeds (Naver Korea, Musinsa, Kimchi Premium, Crypto Safety, DeFi, YC, TrustMRR, Substack, HN, arXiv, Prediction Markets, GEO/PQC).",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/R7lab/r7claw.git"
+  },
+  "homepage": "https://github.com/R7lab/r7claw#readme",
+  "bugs": {
+    "url": "https://github.com/R7lab/r7claw/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "openclaw": {
+    "extensions": ["./src/index.js"],
+    "compat": {
+      "pluginApi": ">=2026.7.1",
+      "minGatewayVersion": "2026.7.1"
+    }
+  },
+  "files": [
+    "openclaw.plugin.json",
+    "catalog.json",
+    "src/",
+    "skills/r7claw/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "openclaw-skill",
+    "mcp",
+    "ai-agents",
+    "naver",
+    "substack",
+    "hacker-news",
+    "arxiv",
+    "crypto",
+    "defi",
+    "ycombinator",
+    "prediction-markets",
+    "zero-key"
+  ]
+}
